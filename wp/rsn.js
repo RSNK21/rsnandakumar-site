@@ -169,4 +169,6 @@ document.addEventListener("DOMContentLoaded",function(){(function () {
     });
   }
 })();
+
+document.querySelectorAll(".rsn .nav a").forEach(function(a){var p=location.pathname.replace(/\/+$/,"")+"/";var h=a.getAttribute("href");if(h===p)a.setAttribute("aria-current","page");});
 });
