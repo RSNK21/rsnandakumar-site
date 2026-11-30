@@ -172,3 +172,102 @@ document.addEventListener("DOMContentLoaded",function(){(function () {
 
 document.querySelectorAll(".rsn .nav a").forEach(function(a){var p=location.pathname.replace(/\/+$/,"")+"/";var h=a.getAttribute("href");if(h===p)a.setAttribute("aria-current","page");});
 });
+/* ===== menu language, downloads ribbon, float-in motion ===== */
+document.addEventListener("DOMContentLoaded", function () {
+  "use strict";
+  var root = document.documentElement;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---- menu language: English or Kannada, remembered per visitor ---- */
+  var sw = document.querySelector(".lang-switch");
+  if (sw) {
+    var btns = sw.querySelectorAll("button[data-lang]");
+    var setLang = function (l, save) {
+      if (l === "kn") root.setAttribute("data-menu-lang", "kn"); else root.removeAttribute("data-menu-lang");
+      btns.forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-lang") === l ? "true" : "false"); });
+      if (save) { try { localStorage.setItem("rsn-menu-lang", l); } catch (e) {} }
+    };
+    setLang(root.getAttribute("data-menu-lang") === "kn" ? "kn" : "en", false);
+    btns.forEach(function (b) { b.addEventListener("click", function () { setLang(b.getAttribute("data-lang"), true); }); });
+  }
+
+  /* ---- downloads ribbon ---- */
+  var dl = document.querySelector(".dl");
+  if (dl) {
+    var tab = dl.querySelector(".dl-tab"), panel = dl.querySelector(".dl-panel"), scrim = dl.querySelector(".dl-scrim");
+    var isOpen = function () { return dl.classList.contains("open"); };
+    var open = function (viaKey) {
+      dl.classList.add("open"); tab.setAttribute("aria-expanded", "true"); panel.removeAttribute("inert");
+      if (viaKey) { var first = panel.querySelector("a"); if (first) setTimeout(function () { first.focus(); }, 60); }
+    };
+    var close = function (refocus) {
+      dl.classList.remove("open"); tab.setAttribute("aria-expanded", "false"); panel.setAttribute("inert", "");
+      if (refocus) tab.focus();
+    };
+    panel.setAttribute("inert", "");
+    tab.addEventListener("click", function (e) { if (isOpen()) close(false); else open(e.detail === 0); });
+    if (scrim) scrim.addEventListener("click", function () { close(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && isOpen()) close(true); });
+    document.addEventListener("pointerdown", function (e) { if (isOpen() && !dl.contains(e.target)) close(false); });
+    panel.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+      var links = Array.prototype.slice.call(panel.querySelectorAll("a")), i = links.indexOf(document.activeElement);
+      if (i < 0) return; e.preventDefault();
+      links[(i + (e.key === "ArrowDown" ? 1 : links.length - 1)) % links.length].focus();
+    });
+  }
+
+  if (reduce || !("IntersectionObserver" in window)) return;
+
+  /* ---- float in and settle: blocks below the fold rise as they arrive ---- */
+  var main = document.querySelector(".rsn main") || document.querySelector("main");
+  if (main) {
+    var sel = [
+      "h1", "h2", "h3", ".eyebrow", ".invocation", "p", "blockquote", "figure", ".emblem", ".doorway",
+      ".btn", ".row", ".door", ".leaf", ".pothi", ".notice", ".event", ".video", ".chain", ".living",
+      ".quad > div", ".paths > div", ".mala > li", ".srii > li", ".timeline li", ".masonry figure",
+      "ul:not([class])", "ol:not([class])", "table", "form", "dl"
+    ].join(",");
+    var picked = Array.prototype.filter.call(main.querySelectorAll(sel), function (el) {
+      var a = el.parentElement;
+      while (a && a !== main) { if (a.matches(sel)) return false; a = a.parentElement; }
+      return true;
+    });
+    var vh = window.innerHeight;
+    var later = picked.filter(function (el) { return el.getBoundingClientRect().top > vh * 0.92; });
+    later.forEach(function (el) { el.classList.add("rise"); });
+    var io = new IntersectionObserver(function (entries) {
+      var arriving = entries.filter(function (en) { return en.isIntersecting; })
+        .sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left; });
+      arriving.forEach(function (en, i) {
+        var el = en.target;
+        el.style.setProperty("--rise-d", Math.min(i, 6) * 0.09 + "s");
+        el.classList.add("in");
+        io.unobserve(el);
+        setTimeout(function () { el.classList.remove("rise", "in"); el.style.removeProperty("--rise-d"); }, 2200 + Math.min(i, 6) * 90);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    later.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---- footer painting: rises from the dusk and settles into colour with the scroll ---- */
+  var paint = document.querySelector(".rsn .site-foot .painting");
+  if (paint) {
+    var ticking = false, live = false;
+    var update = function () {
+      ticking = false;
+      var r = paint.getBoundingClientRect(), h = window.innerHeight;
+      // 0 as the painting's top edge enters the screen, 1 once the whole painting is in view
+      var p = (h - r.top - r.height * 0.15) / Math.max(1, r.height * 0.95);
+      p = Math.max(0, Math.min(1, p));
+      p = 1 - Math.pow(1 - p, 2);
+      paint.style.setProperty("--p", p.toFixed(3));
+    };
+    var onScroll = function () { if (live && !ticking) { ticking = true; requestAnimationFrame(update); } };
+    new IntersectionObserver(function (es) { live = es[0].isIntersecting; if (live) onScroll(); }, { rootMargin: "120px 0px" }).observe(paint);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    paint.style.setProperty("--p", "0");
+    update();
+  }
+});
