@@ -2,17 +2,36 @@ document.addEventListener("DOMContentLoaded",function(){(function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---- mobile menu ---- */
-  var btn = document.querySelector(".menu-btn"), nav = document.getElementById("site-nav");
+  /* ---- menu: glass Menu button and drop-down; on desktop a drop of glass under the hovered item ---- */
+  var btn = document.querySelector(".rsn .menu-btn"), nav = document.getElementById("site-nav");
   if (btn && nav) {
-    btn.addEventListener("click", function () {
-      var open = nav.classList.toggle("open");
+    btn.innerHTML = '<i aria-hidden="true"></i><span>Menu</span>';
+    var label = btn.querySelector("span");
+    var setOpen = function (open) {
+      nav.classList.toggle("open", open);
       btn.setAttribute("aria-expanded", open ? "true" : "false");
-      btn.textContent = open ? "Close" : "Menu";
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.textContent = "Menu"; btn.focus(); }
-    });
+      label.textContent = open ? "Close" : "Menu";
+    };
+    btn.addEventListener("click", function (e) { e.stopPropagation(); setOpen(!nav.classList.contains("open")); });
+    document.addEventListener("click", function (e) { if (nav.classList.contains("open") && !nav.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setOpen(false); btn.focus(); } });
+    var ul = nav.querySelector("ul");
+    if (ul) {
+      var lens = document.createElement("span"); lens.className = "lens"; lens.setAttribute("aria-hidden", "true"); ul.insertBefore(lens, ul.firstChild);
+      var moveTo = function (a) {
+        if (!a || !a.offsetWidth) { lens.style.opacity = 0; return; }
+        var r = a.getBoundingClientRect(), u = ul.getBoundingClientRect();
+        lens.style.width = r.width + "px"; lens.style.transform = "translateX(" + (r.left - u.left - 1) + "px)"; lens.style.opacity = 1;
+      };
+      var current = function () { return ul.querySelector('a[aria-current="page"]'); };
+      ul.addEventListener("pointerover", function (e) { var a = e.target.closest("a"); if (a) moveTo(a); });
+      ul.addEventListener("focusin", function (e) { moveTo(e.target.closest("a")); });
+      ul.addEventListener("pointerleave", function () { moveTo(current()); });
+      window.addEventListener("resize", function () { moveTo(current()); });
+      document.querySelectorAll(".rsn .lang-switch button").forEach(function (b) { b.addEventListener("click", function () { setTimeout(function () { moveTo(current()); }, 30); }); });
+      setTimeout(function () { moveTo(current()); }, 60);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { moveTo(current()); });
+    }
   }
 
   /* ---- tambura strings ---- */
@@ -271,3 +290,73 @@ document.addEventListener("DOMContentLoaded", function () {
     update();
   }
 });
+
+/* ===== swara trail: sa ri ga ma pa dha ni follow the pointer ===== */
+(function () {
+  "use strict";
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var f = document.createElement("link"); f.rel = "stylesheet";
+  f.href = "https://fonts.googleapis.com/css2?family=Kalam:wght@300&display=swap&text=" + encodeURIComponent("सरिगमपधनि");
+  document.head.appendChild(f);
+
+  var start = function () {
+    var SW = ["स", "रि", "ग", "म", "प", "ध", "नि"];
+    var layer = document.createElement("div"); layer.className = "rsn-swara-layer"; layer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(layer);
+    var notes = SW.map(function (s) { var el = document.createElement("span"); el.className = "rsn-swara"; el.textContent = s; layer.appendChild(el); return { el: el, x: -99, y: -99, lit: 0 }; });
+    var path = [], lastMove = 0, live = false, raf = 0;
+    // sa always follows right behind the pointer, so a click lights the sa there.
+    // arohana (moving right), from the pointer back: sa ri ga ma pa dha ni.
+    // avarohana (moving left), from the pointer back: sa ni dha pa ma ga ri.
+    var dir = 1, vx = 0, GAP = 34, LEAD = 24, AMP = 9;
+
+    var addPoint = function (x, y) {
+      if (path.length) { vx = vx * 0.8 + (x - path[0].x) * 0.2; if (vx > 1.2) dir = 1; else if (vx < -1.2) dir = -1; }
+      if (!path.length || Math.hypot(x - path[0].x, y - path[0].y) > 2) path.unshift({ x: x, y: y });
+      if (path.length > 160) path.length = 160;
+      if (!live) { vx = 0; notes.forEach(function (n) { n.x = x; n.y = y; }); }
+      lastMove = performance.now(); live = true;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    var along = function (d) {
+      var acc = 0;
+      for (var i = 0; i < path.length - 1; i++) {
+        var a = path[i], b = path[i + 1], seg = Math.hypot(b.x - a.x, b.y - a.y);
+        if (acc + seg >= d) { var t = (d - acc) / seg; return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, dx: (a.x - b.x) / seg, dy: (a.y - b.y) / seg }; }
+        acc += seg;
+      }
+      var p = path[path.length - 1], q = path[path.length - 2] || p, L = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+      return { x: p.x, y: p.y, dx: (q.x - p.x) / L, dy: (q.y - p.y) / L };
+    };
+    var tick = function (now) {
+      raf = 0;
+      var idle = now - lastMove, fade = idle < 700 ? 1 : Math.max(0, 1 - (idle - 700) / 600), t = now / 1000;
+      notes.forEach(function (n, k) {
+        var i = k === 0 ? 0 : (dir > 0 ? k : notes.length - k);   // slot: 0 is next to the pointer
+        var p = along(LEAD + i * GAP);
+        var wave = Math.sin(t * 5.5 - i * 0.9) * AMP * (0.5 + 0.5 * fade);
+        var tx = p.x - p.dy * wave, ty = p.y + p.dx * wave;
+        n.x += (tx - n.x) * 0.32; n.y += (ty - n.y) * 0.32;
+        var o = fade * (1 - i * 0.07), sc = 1;
+        if (n.lit) {
+          var a = (now - n.lit) / 1200;
+          if (a >= 1) { n.lit = 0; n.el.classList.remove("lit"); }
+          else { sc = 1 + 0.9 * Math.sin(Math.PI * Math.min(1, a * 1.6)) * (1 - a * 0.4); o = 1; }
+        }
+        n.el.style.opacity = o.toFixed(3);
+        n.el.style.transform = "translate(" + n.x.toFixed(1) + "px," + n.y.toFixed(1) + "px) translate(-50%,-50%) rotate(" + (Math.sin(t * 3 - i) * 6).toFixed(1) + "deg) scale(" + sc.toFixed(3) + ")";
+      });
+      if (fade > 0) raf = requestAnimationFrame(tick); else { live = false; path.length = 0; }
+    };
+    var lightSa = function () {
+      var now = performance.now();
+      notes[0].lit = now; notes[0].el.classList.add("lit");
+      lastMove = now + 600;
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    window.addEventListener("pointermove", function (e) { addPoint(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener("touchmove", function (e) { var t = e.touches[0]; if (t) addPoint(t.clientX, t.clientY); }, { passive: true });
+    window.addEventListener("pointerdown", function (e) { addPoint(e.clientX, e.clientY); lightSa(); }, { passive: true });
+  };
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+})();
