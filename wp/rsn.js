@@ -303,6 +303,16 @@ document.addEventListener("DOMContentLoaded", function () {
     var SW = ["स", "रि", "ग", "म", "प", "ध", "नि"];
     var layer = document.createElement("div"); layer.className = "rsn-swara-layer"; layer.setAttribute("aria-hidden", "true");
     document.body.appendChild(layer);
+
+    // keep the trail out of the header bar: clip the layer to below the header
+    var head = document.querySelector(".rsn .site-head");
+    var clipTop = function () {
+      var b = head ? Math.max(0, head.getBoundingClientRect().bottom) : 0;
+      layer.style.clipPath = "inset(" + b.toFixed(1) + "px 0 0 0)";
+    };
+    clipTop();
+    window.addEventListener("scroll", clipTop, { passive: true });
+    window.addEventListener("resize", clipTop);
     var notes = SW.map(function (s) { var el = document.createElement("span"); el.className = "rsn-swara"; el.textContent = s; layer.appendChild(el); return { el: el, x: -99, y: -99, lit: 0 }; });
     var path = [], lastMove = 0, live = false, raf = 0;
     // sa always follows right behind the pointer, so a click lights the sa there.
@@ -316,7 +326,7 @@ document.addEventListener("DOMContentLoaded", function () {
       if (path.length > 160) path.length = 160;
       if (!live) { vx = 0; notes.forEach(function (n) { n.x = x; n.y = y; }); }
       lastMove = performance.now(); live = true;
-      if (!raf) raf = requestAnimationFrame(tick);
+      if (!raf) { clipTop(); raf = requestAnimationFrame(tick); }
     };
     var along = function (d) {
       var acc = 0;
