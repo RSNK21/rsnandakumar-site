@@ -336,3 +336,31 @@ body:has(.rsn.navy) .rsn .dl-panel{box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0
 .rsn section[aria-labelledby="leaves-h"] a:focus-visible{outline-color:#f4cf74}
 .rsn section[aria-labelledby="leaves-h"] .leaf p,.rsn section[aria-labelledby="leaves-h"] .leaf h3{text-shadow:0 1px 1px rgba(30,14,10,.35)}
 .rsn section[aria-labelledby="leaves-h"] .leaf p.script{color:var(--c)}
+
+/* ================= Footer: see-through, so each page's own colour shows behind the dancers ================= */
+.rsn .site-foot,body:has(.rsn.navy) .rsn .site-foot{background:transparent;color:var(--ink)}
+.rsn .site-foot a{color:var(--ink)}
+.rsn .site-foot a:hover{color:var(--kumkum)}
+.rsn .site-foot .cols h2{color:var(--kumkum)}
+.rsn .site-foot .mark span,.rsn .site-foot address{color:var(--ink-soft)}
+.rsn .site-foot .mark img{filter:none}
+/* dark pages keep light footer text */
+body:has(.rsn.night) .rsn .site-foot{color:var(--on-night)}
+body:has(.rsn.night) .rsn .site-foot a{color:var(--on-night)}
+body:has(.rsn.night) .rsn .site-foot a:hover{color:var(--haldi-bright)}
+body:has(.rsn.night) .rsn .site-foot .cols h2{color:var(--haldi-bright)}
+body:has(.rsn.night) .rsn .site-foot .mark span,body:has(.rsn.night) .rsn .site-foot address{color:var(--on-night-soft)}
+body:has(.rsn.night) .rsn .site-foot .mark img{filter:invert(.92) sepia(.3)}
+body:has(.rsn.navy) .rsn .site-foot .mark img{filter:invert(.93) sepia(.1) hue-rotate(180deg)}
+/* the painting rises softly: from dusk on dark pages, from a pale haze on light ones */
+.rsn .site-foot .painting img{filter:brightness(calc(var(--b0,1) + var(--p) * (var(--paint-b,1) - var(--b0,1)))) saturate(calc(var(--s0,.55) + var(--p) * (var(--paint-s,1) - var(--s0,.55)))) contrast(var(--paint-c,1)) blur(calc((1 - var(--p)) * 5px))}
+body:has(.rsn) .rsn .site-foot{--paint-b:1;--paint-s:1.04;--paint-c:1}
+body:has(.rsn.night) .rsn .site-foot{--b0:.38;--s0:.35}
+
+/* ================= Gallery footer: Dusty Denim behind the dancers ================= */
+body:has(.rsn .masonry) .rsn .site-foot{background:linear-gradient(180deg,#3E5672 0%,#4e6684 38%,#7b90ad 72%,#A7B9CE 100%);color:#eef3f9}
+body:has(.rsn .masonry) .rsn .site-foot a{color:#f6f9fd}
+body:has(.rsn .masonry) .rsn .site-foot a:hover{color:#d6e2f0}
+body:has(.rsn .masonry) .rsn .site-foot .cols h2{color:#c9d7e8}
+body:has(.rsn .masonry) .rsn .site-foot .mark span,body:has(.rsn .masonry) .rsn .site-foot address{color:#d3deeb}
+body:has(.rsn .masonry) .rsn .site-foot .mark img{filter:invert(1) brightness(1.1)}
