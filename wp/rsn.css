@@ -303,3 +303,36 @@ body:has(.rsn.navy) .rsn .dl-panel{box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0
 
 /* footer painting: sky cut out of the image itself, so it sits on any background at true colour */
 .rsn .site-foot .painting{mix-blend-mode:normal}
+
+/* ================= Home: "One sādhanā, four leaves" in Dark Merlot and Mushroom Brown ================= */
+.rsn section[aria-labelledby="leaves-h"]{
+  --merlot:#4A2B32; --merlot-lo:#462B30; --merlot-hi:#9B5F6E;
+  --mushroom:#7A6253; --mush-lo:#705A4C; --mush-hi:#A38F82;
+  --on-brown:#f6eee6; --on-brown-soft:#e3d4c8;
+  position:relative;isolation:isolate;color:var(--on-brown);
+  background:radial-gradient(70% 55% at 15% 0%,rgba(155,95,110,.38),transparent 70%),radial-gradient(60% 50% at 100% 100%,rgba(155,95,110,.22),transparent 70%),linear-gradient(180deg,#4A2B32 0%,#43272d 60%,#3c2328 100%)}
+.rsn section[aria-labelledby="leaves-h"]::before,.rsn section[aria-labelledby="leaves-h"]::after{content:"";position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(196,150,160,.55),transparent)}
+.rsn section[aria-labelledby="leaves-h"]::before{top:10px}.rsn section[aria-labelledby="leaves-h"]::after{bottom:10px}
+.rsn section[aria-labelledby="leaves-h"] .section-head h2{color:#fbf3ee}
+.rsn section[aria-labelledby="leaves-h"] .section-head p{color:#dcc3c9}
+/* the leaves: mushroom-brown palm leaves, gradient direction alternating like the swatch */
+.rsn section[aria-labelledby="leaves-h"] .leaf{color:var(--on-brown);
+  background-color:var(--mushroom);
+  background-image:repeating-linear-gradient(0deg,rgba(40,25,18,.10) 0 1px,transparent 1px 5px),linear-gradient(100deg,#5c473c 0%,var(--mush-lo) 40%,#806a5c 88%,var(--mush-hi) 100%);
+  box-shadow:0 0 0 1px rgba(214,196,184,.42),inset 0 1px 0 rgba(255,240,225,.22),0 16px 30px -18px rgba(10,2,4,.85)}
+.rsn section[aria-labelledby="leaves-h"] .leaf:nth-child(odd){background-image:repeating-linear-gradient(0deg,rgba(40,25,18,.10) 0 1px,transparent 1px 5px),linear-gradient(100deg,var(--mush-hi) 0%,#806a5c 12%,var(--mush-lo) 60%,#5c473c 100%)}
+.rsn section[aria-labelledby="leaves-h"] .leaf:hover,.rsn section[aria-labelledby="leaves-h"] .leaf:focus-visible{box-shadow:0 0 0 1px rgba(236,214,200,.7),inset 0 1px 0 rgba(255,240,225,.3),0 22px 40px -18px rgba(10,2,4,.95)}
+.rsn section[aria-labelledby="leaves-h"] .leaf::before,.rsn section[aria-labelledby="leaves-h"] .leaf::after{background:var(--merlot);opacity:1;box-shadow:inset 0 1px 2px rgba(0,0,0,.6),0 0 0 1px rgba(214,196,184,.35)}
+.rsn section[aria-labelledby="leaves-h"] .leaf h3{color:#fff8f2}
+.rsn section[aria-labelledby="leaves-h"] .leaf p{color:var(--on-brown-soft)}
+.rsn section[aria-labelledby="leaves-h"] .leaf .script small{color:#eadbd0}
+.rsn section[aria-labelledby="leaves-h"] .leaf .script,.rsn section[aria-labelledby="leaves-h"] .leaf .go{text-shadow:0 1px 2px rgba(30,14,10,.6)}
+/* the four leaf colours, lifted so they stay bright on brown */
+.rsn section[aria-labelledby="leaves-h"] .leaf.c-haldi{--c:#f7c55a}
+.rsn section[aria-labelledby="leaves-h"] .leaf.c-green{--c:#c6e383}
+.rsn section[aria-labelledby="leaves-h"] .leaf.c-kumkum{--c:#ff9e8c}
+.rsn section[aria-labelledby="leaves-h"] .leaf.c-peacock{--c:#86e0d4}
+.rsn section[aria-labelledby="leaves-h"] .cover{box-shadow:0 0 0 1px rgba(214,196,184,.35),0 10px 18px -10px rgba(0,0,0,.8)}
+.rsn section[aria-labelledby="leaves-h"] a:focus-visible{outline-color:#f4cf74}
+.rsn section[aria-labelledby="leaves-h"] .leaf p,.rsn section[aria-labelledby="leaves-h"] .leaf h3{text-shadow:0 1px 1px rgba(30,14,10,.35)}
+.rsn section[aria-labelledby="leaves-h"] .leaf p.script{color:var(--c)}
