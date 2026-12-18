@@ -364,3 +364,32 @@ body:has(.rsn .masonry) .rsn .site-foot a:hover{color:#d6e2f0}
 body:has(.rsn .masonry) .rsn .site-foot .cols h2{color:#c9d7e8}
 body:has(.rsn .masonry) .rsn .site-foot .mark span,body:has(.rsn .masonry) .rsn .site-foot address{color:#d3deeb}
 body:has(.rsn .masonry) .rsn .site-foot .mark img{filter:invert(1) brightness(1.1)}
+
+/* ================= Gallery body: Dusty Denim from the filters down to the elephant band ================= */
+body:has(.rsn .masonry){
+  --denim-hi:#A7B9CE; --denim-lo:#3E5672;
+  background:radial-gradient(70% 40% at 85% 12%,rgba(167,185,206,.22),transparent 70%),linear-gradient(180deg,#3E5672 0%,#485f7d 45%,#43597a 80%,#3E5672 100%);
+  background-color:#3E5672;color:#eef3f9}
+body:has(.rsn .masonry)::before{background:#3E5672}
+body:has(.rsn .masonry) .rsn main > .wrap{padding-top:.4rem}
+/* filter pills, exactly the swatch: light-to-deep denim with a glass edge */
+body:has(.rsn .masonry) .rsn .filters button{color:#fff;border:1px solid rgba(200,214,232,.55);background:linear-gradient(100deg,var(--denim-hi),var(--denim-lo));box-shadow:0 8px 18px -10px rgba(10,20,35,.8),inset 0 1px 0 rgba(255,255,255,.28);text-shadow:0 1px 1px rgba(20,32,50,.5);transition:filter .25s,transform .25s}
+body:has(.rsn .masonry) .rsn .filters button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+body:has(.rsn .masonry) .rsn .filters button[aria-pressed="true"]{background:linear-gradient(100deg,var(--denim-lo),var(--denim-hi));border-color:rgba(230,238,248,.85);box-shadow:0 0 0 2px rgba(167,185,206,.45),0 8px 18px -10px rgba(10,20,35,.8)}
+/* photographs and video frames: a pale denim hairline so dark pictures keep their edge */
+body:has(.rsn .masonry) .rsn .masonry img,body:has(.rsn .masonry) .rsn .video .thumb{border:1px solid rgba(190,206,226,.6);border-radius:6px;box-shadow:0 16px 28px -16px rgba(8,16,30,.85)}
+body:has(.rsn .masonry) .rsn .video .thumb{display:block;background:#2f4260}
+body:has(.rsn .masonry) .rsn .masonry figcaption,body:has(.rsn .masonry) .rsn .video span{color:#cad7e7}
+body:has(.rsn .masonry) .rsn .video{color:#f2f6fb}
+body:has(.rsn .masonry) .rsn .section-head h2{color:#ffffff}
+body:has(.rsn .masonry) .rsn .section-head p{color:#d3deeb}
+body:has(.rsn .masonry) .rsn main .wrap a:not(.video){color:#dfe9f7;text-decoration-color:rgba(223,233,247,.6)}
+body:has(.rsn .masonry) .rsn main .wrap a:not(.video):hover{color:#fff}
+body:has(.rsn .masonry) .rsn :focus-visible{outline-color:var(--denim-hi)}
+body:has(.rsn .masonry) .rsn ::selection{background:var(--denim-hi);color:#1b2a3d}
+/* header glass over denim */
+body:has(.rsn .masonry) .rsn .site-head::after{background:rgba(62,86,114,.55);border-bottom-color:rgba(167,185,206,.35)}
+body:has(.rsn .masonry) .rsn .brand,body:has(.rsn .masonry) .rsn .nav a{color:#f2f6fb}
+body:has(.rsn .masonry) .rsn .brand small,body:has(.rsn .masonry) .rsn .nav a .kn-ui{color:#c9d6e6}
+body:has(.rsn .masonry) .rsn .brand img{filter:invert(1) brightness(1.1)}
+body:has(.rsn .masonry) .rsn .menu-btn{color:#f2f6fb}
