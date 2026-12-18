@@ -238,3 +238,68 @@ body:has(.rsn.night) .rsn-swara{filter:drop-shadow(-.5px -.5px 0 rgba(255,226,19
 .rsn-swara.lit,body:has(.rsn.night) .rsn-swara.lit{background:linear-gradient(160deg,#ffcf70 0%,#e8892a 40%,#b8501c 75%,#7e3110 100%);-webkit-background-clip:text;background-clip:text;
   filter:drop-shadow(0 0 2px rgba(255,236,170,1)) drop-shadow(0 0 8px rgba(255,190,80,.95)) drop-shadow(0 0 20px rgba(255,140,40,.8)) drop-shadow(0 0 40px rgba(217,120,40,.55))}
 @media (prefers-reduced-motion:reduce){.rsn-swara-layer{display:none}}
+
+/* ================= Midnight Navy theme (opt-in per page: <div class="rsn night navy">) ================= */
+body:has(.rsn.navy){
+  --night:#243453; --night-2:#2E4066; --mist:#8FA3C7; --mist-soft:#b9c6de;
+  --on-night:#eef2f9; --on-night-soft:#b6c2da;
+  --navy-line:rgba(143,163,199,.42);
+  --navy-grad:linear-gradient(100deg,#8FA3C7 0%,#5d7099 38%,#243453 100%);
+  --navy-grad-rev:linear-gradient(100deg,#243453 0%,#5d7099 62%,#8FA3C7 100%);
+  background:radial-gradient(120% 60% at 85% 0%,rgba(143,163,199,.20),transparent 60%),linear-gradient(180deg,#2E4066 0%,#2a3a5d 45%,#243453 100%);
+  background-color:#2E4066;color:var(--on-night)}
+body:has(.rsn.navy)::before{background:#2E4066}
+body:has(.rsn.navy) .rsn ::selection{background:var(--mist);color:#162036}
+
+/* header glass and mobile menu, in navy instead of brown */
+body:has(.rsn.navy) .rsn .site-head::after{background:rgba(36,52,83,.55);border-bottom-color:var(--navy-line)}
+body:has(.rsn.navy) .rsn .nav a[aria-current="page"]{color:#f3cf7a}
+@media (max-width:1060px){
+  body:has(.rsn.navy) .rsn .nav{background:linear-gradient(180deg,rgba(46,64,102,.86),rgba(36,52,83,.8));border-color:var(--navy-line)}
+  body:has(.rsn.navy) .rsn .nav a{border-bottom-color:rgba(143,163,199,.18)}
+}
+body:has(.rsn.navy) .rsn .lang-switch{border-color:var(--navy-line);background:rgba(143,163,199,.08)}
+body:has(.rsn.navy) .rsn-swara{filter:drop-shadow(-.5px -.5px 0 rgba(220,232,255,.6)) drop-shadow(.9px 1.1px 0 #101a2e) drop-shadow(0 0 6px rgba(143,163,199,.25))}
+
+/* hero plate: the swatch gradient, deep on the text side, misty behind the sculpture */
+body:has(.rsn.navy) .rsn .plate.band.haldi{background:var(--navy-grad-rev);color:var(--on-night);position:relative;isolation:isolate}
+body:has(.rsn.navy) .rsn .plate.band.haldi::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(38% 70% at 76% 50%,rgba(225,233,248,.35),transparent 70%)}
+body:has(.rsn.navy) .rsn .plate.band.haldi h1{color:var(--on-night)}
+body:has(.rsn.navy) .rsn .plate.band.haldi .script{color:#f3cf7a}
+body:has(.rsn.navy) .rsn .plate.band.haldi .script .dev{color:var(--mist-soft)}
+body:has(.rsn.navy) .rsn .plate.band.haldi .lede{color:#e3e9f5}
+body:has(.rsn.navy) .rsn .plate .cutout{filter:drop-shadow(0 18px 24px rgba(10,18,36,.55))}
+@media (max-width:760px){body:has(.rsn.navy) .rsn .plate.band.haldi{background:linear-gradient(180deg,#243453 0%,#3e5180 55%,#8FA3C7 100%)}
+  body:has(.rsn.navy) .rsn .plate.band.haldi::after{background:radial-gradient(60% 40% at 50% 78%,rgba(225,233,248,.35),transparent 70%)}}
+
+/* text and accents: gold on navy, the old kumkum accents become gold */
+body:has(.rsn.navy) .rsn .grantha .margin{color:#f3cf7a;border-color:rgba(243,207,122,.4)}
+body:has(.rsn.navy) .rsn .grantha h2{color:#f4f6fb}
+body:has(.rsn.navy) .rsn .grantha h2 .n{color:#f3cf7a}
+body:has(.rsn.navy) .rsn a{color:#f3cf7a}
+body:has(.rsn.navy) .rsn a:hover{color:#ffffff}
+body:has(.rsn.navy) .rsn .pull{color:var(--on-night);border-left-color:#d9a33a}
+body:has(.rsn.navy) .rsn :focus-visible{outline-color:#f3cf7a}
+
+/* the swatch pills: form tags and the button */
+body:has(.rsn.navy) .rsn .forms li{color:#e7ecf6;border-color:var(--navy-line);background:linear-gradient(100deg,rgba(143,163,199,.22),rgba(36,52,83,.25));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+body:has(.rsn.navy) .rsn .btn{color:#fff;background:var(--navy-grad);border:1px solid rgba(200,212,235,.55);box-shadow:0 8px 20px -10px rgba(5,10,25,.8),inset 0 1px 0 rgba(255,255,255,.25);text-shadow:0 1px 1px rgba(20,30,55,.5)}
+body:has(.rsn.navy) .rsn .btn:hover{background:var(--navy-grad-rev);color:#fff;border-color:rgba(220,230,248,.8)}
+
+/* photos and videos: a hairline frame so dark pictures do not dissolve into the navy */
+body:has(.rsn.navy) .rsn main .fig img,
+body:has(.rsn.navy) .rsn main .video .thumb,
+body:has(.rsn.navy) .rsn main .living{border:1px solid rgba(170,188,220,.55);border-radius:6px;box-shadow:0 14px 30px -18px rgba(5,10,25,.9),0 0 0 4px rgba(143,163,199,.08)}
+body:has(.rsn.navy) .rsn main .video .thumb{display:block;background:#1b2742}
+body:has(.rsn.navy) .rsn .video{color:var(--on-night)}
+body:has(.rsn.navy) .rsn .video span,body:has(.rsn.navy) .rsn .fig figcaption{color:var(--on-night-soft)}
+body:has(.rsn.navy) .rsn .video .thumb::after{background-color:rgba(238,242,249,.92)}
+body:has(.rsn.navy) .rsn .living .pause{background:rgba(36,52,83,.75);border-color:var(--navy-line)}
+
+/* footer and downloads follow the navy */
+body:has(.rsn.navy) .rsn .site-foot{background:#243453}
+body:has(.rsn.navy) .rsn .site-foot .mark img{filter:invert(.93) sepia(.1) hue-rotate(180deg)}
+body:has(.rsn.navy) .rsn .dl-panel{box-shadow:0 30px 60px -20px rgba(0,0,0,.8),0 0 0 1px var(--navy-line),inset 0 0 0 6px var(--night-2),inset 0 0 0 7px rgba(217,163,58,.4)}
+
+/* footer painting: sky cut out of the image itself, so it sits on any background at true colour */
+.rsn .site-foot .painting{mix-blend-mode:normal}
